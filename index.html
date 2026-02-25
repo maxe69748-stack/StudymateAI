@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudAI — เข้าสู่ระบบ</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  .login-wrap { position: relative; z-index: 1; width: 100%; max-width: 440px; padding: 20px; }
+  .logo-hero { text-align: center; margin-bottom: 36px; animation: fadeUp 0.6s cubic-bezier(.22,1,.36,1); }
+  .logo-orb {
+    width: 80px; height: 80px; border-radius: 24px; margin: 0 auto 16px;
+    background: var(--grad-main);
+    display: flex; align-items: center; justify-content: center; font-size: 38px;
+    box-shadow: 0 0 0 8px rgba(37,99,235,0.12), 0 0 40px rgba(37,99,235,0.3);
+  }
+  .logo-hero h1 {
+    font-family: var(--font-head); font-size: 36px; font-weight: 700;
+    background: var(--grad-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .logo-hero p { color: var(--text-2); font-size: 14px; margin-top: 4px; }
+  .auth-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 36px; box-shadow: var(--shadow-glow), var(--shadow-card);
+    animation: fadeUp 0.7s 0.1s cubic-bezier(.22,1,.36,1) both;
+  }
+  .tabs { display: flex; background: var(--surface); border-radius: var(--radius-sm); padding: 4px; margin-bottom: 28px; }
+  .tab-btn {
+    flex: 1; padding: 9px; font-family: var(--font-head); font-size: 14px; font-weight: 500;
+    cursor: pointer; border: none; background: none; border-radius: 8px; color: var(--muted); transition: all 0.2s;
+  }
+  .tab-btn.active { background: var(--card2); color: var(--text); }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; animation: fadeIn 0.3s ease; }
+  .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--muted); font-size: 12px; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .features-strip { display: flex; justify-content: center; gap: 24px; margin-top: 28px; animation: fadeUp 0.7s 0.2s cubic-bezier(.22,1,.36,1) both; }
+  .feat-item { text-align: center; color: var(--muted); font-size: 12px; }
+  .feat-item .feat-icon { font-size: 22px; margin-bottom: 4px; }
+  .error-msg { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25); border-radius: var(--radius-sm); padding: 10px 14px; color: #fca5a5; font-size: 13px; margin-bottom: 16px; display: none; }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="login-wrap">
+  <div class="logo-hero">
+    <div class="logo-orb">🎓</div>
+    <h1>StudAI</h1>
+    <p>ผู้ช่วยการเรียนอัจฉริยะสำหรับนักเรียน</p>
+  </div>
+  <div class="auth-card">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">เข้าสู่ระบบ</button>
+      <button class="tab-btn" onclick="switchTab('register')">สมัครสมาชิก</button>
+    </div>
+    <div id="errorMsg" class="error-msg"></div>
+    <div class="tab-pane active" id="tab-login">
+      <div class="form-group">
+        <label class="form-label">อีเมล</label>
+        <input class="form-input" type="email" id="loginEmail" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">รหัสผ่าน</label>
+        <input class="form-input" type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter') doLogin()">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doLogin()">เข้าสู่ระบบ</button>
+      <div class="divider">หรือ</div>
+      <button class="btn btn-outline btn-full" onclick="demoLogin()">🚀 ทดลองใช้งานโดยไม่ต้องสมัคร</button>
+    </div>
+    <div class="tab-pane" id="tab-register">
+      <div class="form-group">
+        <label class="form-label">ชื่อ-นามสกุล</label>
+        <input class="form-input" type="text" id="regName" placeholder="เช่น นายสมชาย ใจดี">
+      </div>
+      <div class="form-group">
+        <label class="form-label">อีเมล</label>
+        <input class="form-input" type="email" id="regEmail" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">รหัสผ่าน</label>
+        <input class="form-input" type="password" id="regPass" placeholder="อย่างน้อย 6 ตัวอักษร" onkeydown="if(event.key==='Enter') doRegister()">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doRegister()">สมัครสมาชิกฟรี</button>
+    </div>
+  </div>
+  <div class="features-strip">
+    <div class="feat-item"><div class="feat-icon">🤖</div>AI ติวเตอร์</div>
+    <div class="feat-item"><div class="feat-icon">🃏</div>Flashcard</div>
+    <div class="feat-item"><div class="feat-icon">📝</div>คลังโน้ต</div>
+    <div class="feat-item"><div class="feat-icon">📊</div>Dashboard</div>
+  </div>
+</div>
+<div id="toastContainer"></div>
+<script>
+function switchTab(t) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active',(i===0&&t==='login')||(i===1&&t==='register')));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-'+t).classList.add('active');
+  showError('');
+}
+function showError(msg) { const el=document.getElementById('errorMsg'); el.textContent=msg; el.style.display=msg?'block':'none'; }
+function doLogin() {
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value.trim();
+  if(!email||!pass){showError('กรุณากรอกอีเมลและรหัสผ่าน');return;}
+  const users=JSON.parse(localStorage.getItem('studai_users')||'{}');
+  if(!users[email]){showError('ไม่พบบัญชีนี้ กรุณาสมัครสมาชิก');return;}
+  if(users[email].pass!==pass){showError('รหัสผ่านไม่ถูกต้อง');return;}
+  sessionStorage.setItem('studai_user',JSON.stringify(users[email]));
+  window.location.href='dashboard.html';
+}
+function doRegister() {
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const pass=document.getElementById('regPass').value.trim();
+  if(!name||!email||!pass){showError('กรุณากรอกข้อมูลให้ครบ');return;}
+  if(pass.length<6){showError('รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร');return;}
+  const users=JSON.parse(localStorage.getItem('studai_users')||'{}');
+  if(users[email]){showError('อีเมลนี้ถูกใช้แล้ว');return;}
+  users[email]={name,email,pass,joined:new Date().toLocaleDateString('th-TH')};
+  localStorage.setItem('studai_users',JSON.stringify(users));
+  sessionStorage.setItem('studai_user',JSON.stringify(users[email]));
+  window.location.href='dashboard.html';
+}
+function demoLogin() {
+  sessionStorage.setItem('studai_user',JSON.stringify({name:'ผู้ทดลองใช้',email:'demo@studai.app',joined:'วันนี้'}));
+  window.location.href='dashboard.html';
+}
+if(sessionStorage.getItem('studai_user')) window.location.href='dashboard.html';
+</script>
+</body>
+</html>
